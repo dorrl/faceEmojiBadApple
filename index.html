@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="index.js" defer></script>
+    <style>
+        button.play {
+            font-size: 60px;
+        }
+        button.play:hover {
+            font-size: 80px;
+        }
+        button.play:active {
+            animation: anime 0.2s ease-out;
+        }
+        @keyframes anime {
+            0% {
+                font-size: 80px;
+            }
+            50% {
+                font-size: 60px;
+            }
+            99% {
+                font-size: 80px;
+            }
+            100% {
+                display: none;
+            }
+        }
+        @keyframes fade {
+            0% { display: block; }
+        }
+    </style>
+</head>
+<body style="display: flex; justify-content: center; align-items: center; margin: 0; width: 100vw; height: 100vh;">
+    <div class="wrapper" style="display: flex; justify-content: center; align-items: center; text-align: center; position: fixed; width: 100vw; height: 100vh; background-color: black;">
+        <div class="warn" style="color: white; font-size: 60px; font-weight: 400; line-height: 1.3; opacity: 0;">Before Video<br>Remember I respect all races</div>
+    </div>
+    <button onclick="play()" class="play" style="background-color: unset; border: none; transition: font-size 0.2s;" >🧑</button>
+    <div class="outer" style="display: none; align-items: flex-end;">
+        <div class="content"></div>
+        <div class="pad" style="display: flex; flex-direction: column-reverse; margin-left: 1vw;">
+            <canvas class="canvas" width="480" height="360" style="aspect-ratio: calc(4/3); width: 15vw; background-color: black; margin-top: 1vh;"></canvas>
+        </div>
+    </div>
+    <video class="video" style="display: none;"></video>
+</body>
+</html>
